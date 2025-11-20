@@ -1,0 +1,21 @@
+:root { --primary: #6366f1; --secondary: #d946ef; --accent: #06b6d4; --bg-dark: #050510; --glass-bg: rgba(15, 23, 42, 0.85); }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-dark); color: #f1f5f9; overflow-x: hidden; }
+h1,h2,h3,h4,.font-display { font-family: 'Outfit', sans-serif; }
+.glass-panel { background: var(--glass-bg); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5); }
+.service-card { background: linear-gradient(145deg, rgba(25,25,40,0.9), rgba(10,10,25,0.95)); border: 1px solid rgba(255,255,255,0.1); transition: 0.4s; position: relative; overflow: hidden; }
+.service-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 50px -12px rgba(99,102,241,0.25); }
+.service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent); transform: scaleX(0); transition: 0.4s; }
+.service-card:hover::after { transform: scaleX(1); }
+.service-card:hover .card-icon { transform: scale(1.1) rotate(5deg); color: #fff; text-shadow: 0 0 20px var(--primary); }
+.text-gradient { background: linear-gradient(135deg, #818cf8, #e879f9, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s infinite; }
+@keyframes modalIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+.modal-animate { animation: modalIn 0.2s ease-out forwards; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg-dark); } ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 10px; }
+.scrolling-wrapper { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+.card-snap { scroll-snap-align: start; flex: 0 0 auto; width: 250px; }
+#nexusCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.hidden { display: none !important; }
+.max-h-\[400px\] { max-height: 400px; }
